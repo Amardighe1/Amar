@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amar Dighe | Portfolio</title>
+    <meta name="description" content="Freelance Software & Machine Learning Developer based in Pune.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Amar<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact" class="btn-outline">Contact Me</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+        <div class="container hero-content">
+            <div class="hero-text" data-animate="fade-up" data-speed="-0.03">
+                <p class="greeting">Hi, I am</p>
+                <h1 class="name">Amar Dighe</h1>
+                <h2 class="headline">Freelance Software & Machine Learning Developer</h2>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+            <div class="hero-visual" data-speed="0.04">
+                <div class="tree-container">
+                    <svg width="100%" height="100%" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-tree-svg">
+                        <!-- Trunk and Branches -->
+                        <path d="M200 400 Q200 300 200 200" stroke="#795548" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M200 250 Q150 200 100 150" stroke="#795548" stroke-width="14" stroke-linecap="round"/>
+                        <path d="M200 220 Q260 180 300 120" stroke="#795548" stroke-width="12" stroke-linecap="round"/>
+                        <path d="M150 200 Q120 150 100 100" stroke="#795548" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M240 190 Q280 150 320 160" stroke="#795548" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M120 160 Q100 130 70 140" stroke="#795548" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M280 140 Q310 110 340 100" stroke="#795548" stroke-width="6" stroke-linecap="round"/>
+                        
+                        <!-- Canopy (Pink leaves) -->
+                        <g class="canopy">
+                            <circle cx="200" cy="150" r="80" fill="var(--primary-light)" opacity="0.85"/>
+                            <circle cx="140" cy="120" r="70" fill="var(--primary)" opacity="0.9"/>
+                            <circle cx="260" cy="110" r="75" fill="var(--secondary)" opacity="0.8"/>
+                            <circle cx="200" cy="70" r="65" fill="var(--primary-dark)" opacity="0.85"/>
+                            <circle cx="100" cy="160" r="55" fill="var(--primary-light)" opacity="0.9"/>
+                            <circle cx="300" cy="140" r="60" fill="var(--primary)" opacity="0.9"/>
+                            <circle cx="170" cy="180" r="50" fill="var(--primary-dark)" opacity="0.75"/>
+                            <circle cx="240" cy="180" r="55" fill="var(--secondary)" opacity="0.85"/>
+                            <circle cx="80" cy="120" r="35" fill="var(--primary)"/>
+                            <circle cx="320" cy="100" r="40" fill="var(--primary-light)"/>
+                            <circle cx="200" cy="40" r="45" fill="var(--secondary)"/>
+                            <circle cx="130" cy="70" r="40" fill="var(--primary-light)"/>
+                            <circle cx="270" cy="60" r="40" fill="var(--primary)"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <a href="#about" class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <div class="arrow-down">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container">
+            <h2 class="section-title" data-animate="fade-up">About Me</h2>
+            <div class="about-content" data-animate="fade-up" data-delay="0.2s">
+                <p>
+                    I am a passionate developer based in Pune, currently pursuing my diploma in Artificial Intelligence and Machine Learning at K.E. Society's RIT Polytechnic, with plans to transition into a B.Tech at MIT-WPU. 
+                </p>
+                <p>
+                    My experience spans full-stack web development and advanced AI research, including a proud stint as an intern at ISRO under the SPARK program.
+                </p>
+                <p>
+                    Beyond code, I actively build my community as a Kaizen Tech Fest coordinator and the Vice-Captain of my college cricket team.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section">
+        <div class="container">
+            <h2 class="section-title" data-animate="fade-up">Technical Skills</h2>
+            
+            <div class="skills-grid">
+                <!-- Full-Stack Ecosystem -->
+                <div class="skill-category" data-animate="fade-up">
+                    <h3><i class="fas fa-laptop-code"></i> Full-Stack Ecosystem (T3 Stack)</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Next.js</span>
+                        <span class="tag">Supabase</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">TypeScript</span>
+                    </div>
+                </div>
+
+                <!-- AI & Machine Learning -->
+                <div class="skill-category" data-animate="fade-up" data-delay="0.2s">
+                    <h3><i class="fas fa-brain"></i> AI & Machine Learning</h3>
+                    <div class="skill-tags">
+                        <span class="tag">CNNs</span>
+                        <span class="tag">XGBoost</span>
+                        <span class="tag">Transformers</span>
+                        <span class="tag">Hybrid Architectures</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section">
+        <div class="container">
+            <h2 class="section-title" data-animate="fade-up">Featured Projects</h2>
+            
+            <div class="projects-grid">
+                <!-- MandiMitra -->
+                <div class="project-card" data-animate="fade-up">
+                    <div class="project-content">
+                        <h3>MandiMitra</h3>
+                        <p>An AI-driven agritech application built for farmers in Maharashtra to predict crop prices and diagnose plant diseases using image processing.</p>
+                        <div class="project-tech">
+                            <span>Agritech</span><span>AI</span><span>Image Processing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DiploMate -->
+                <div class="project-card" data-animate="fade-up" data-delay="0.1s">
+                    <div class="project-content">
+                        <h3>DiploMate</h3>
+                        <p>A comprehensive resource platform serving MSBTE diploma students with study materials, project guides, and deployment support.</p>
+                        <div class="project-tech">
+                            <span>Education</span><span>Full-Stack</span><span>Resources</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CivicFix -->
+                <div class="project-card" data-animate="fade-up" data-delay="0.2s">
+                    <div class="project-content">
+                        <h3>CivicFix</h3>
+                        <p>A crowdsourced civic issue reporting and resolution system developed for the Smart India Hackathon.</p>
+                        <div class="project-tech">
+                            <span>Crowdsourcing</span><span>SIH</span><span>Web App</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exoplanet Detection Model -->
+                <div class="project-card" data-animate="fade-up" data-delay="0.3s">
+                    <div class="project-content">
+                        <h3>Exoplanet Detection Model</h3>
+                        <p>A research-heavy hybrid AI model utilizing light-curve data from NASA's TESS and Kepler space telescopes to identify planetary signatures.</p>
+                        <div class="project-tech">
+                            <span>Research</span><span>Hybrid AI</span><span>Astronomy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+        <div class="container">
+            <h2 class="section-title" data-animate="fade-up">Get In Touch</h2>
+            <div class="contact-wrapper" data-animate="fade-up">
+                <div class="contact-info">
+                    <h3>Let's build something great together.</h3>
+                    <p>Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <form id="contactForm" class="contact-form">
+                        <div class="input-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="input-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <span>Send Message</span> <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <div id="formStatus" class="form-status"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Amar Dighe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
