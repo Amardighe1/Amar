@@ -145,7 +145,47 @@ document.addEventListener('DOMContentLoaded', () => {
     // Create a new leaf periodically
     setInterval(createLeaf, 400);
 
-    // 6. Parallax Effect on Mouse Move
+    // 6. Bee following cursor
+    const cursorBee = document.getElementById('cursor-bee');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let beeX = window.innerWidth / 2;
+    let beeY = window.innerHeight / 2;
+    
+    // Store cursor position
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
+
+    if (cursorBee) {
+        function animateBee() {
+            // Calculate distance
+            const dx = mouseX - beeX;
+            const dy = mouseY - beeY;
+            
+            // Move bee towards cursor (easing)
+            beeX += dx * 0.05;
+            beeY += dy * 0.05;
+
+            // Calculate angle for rotation
+            const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            
+            // Flip the bee vertically if moving left to avoid upside-down bee
+            let scaleY = 1;
+            if (dx < 0) {
+                scaleY = -1;
+            }
+
+            // Apply transformation
+            cursorBee.style.transform = `translate(${beeX - 20}px, ${beeY - 20}px) rotate(${angle}deg) scaleY(${scaleY})`;
+            
+            requestAnimationFrame(animateBee);
+        }
+        animateBee();
+    }
+
+    // 7. Parallax Effect on Mouse Move
     document.addEventListener('mousemove', (e) => {
         const x = e.clientX;
         const y = e.clientY;

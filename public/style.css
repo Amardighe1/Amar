@@ -668,6 +668,47 @@ footer {
     transform: translateY(0);
 }
 
+/* Bee Cursor Animation */
+.cursor-bee {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 9999;
+    transform-origin: center center;
+}
+
+.cursor-bee svg {
+    animation: beeHover 1s infinite alternate ease-in-out;
+}
+
+.cursor-bee svg ellipse:nth-child(1) {
+    animation: wingFlap 0.05s infinite alternate linear;
+    transform-origin: center center;
+}
+
+.cursor-bee svg ellipse:nth-child(2) {
+    animation: wingFlap2 0.05s infinite alternate linear;
+    transform-origin: center center;
+}
+
+@keyframes beeHover {
+    0% { transform: translateY(-5px); }
+    100% { transform: translateY(5px); }
+}
+
+@keyframes wingFlap {
+    0% { transform: scaleY(1) rotate(30deg); }
+    100% { transform: scaleY(0.2) rotate(30deg); }
+}
+
+@keyframes wingFlap2 {
+    0% { transform: scaleY(1) rotate(-30deg); }
+    100% { transform: scaleY(0.2) rotate(-30deg); }
+}
+
 /* Responsive Design */
 @media (max-width: 900px) {
     .hero-content {
