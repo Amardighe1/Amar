@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
-const fs = require('fs');
+const sqlite3 = require('sqlite3').verbose();
+const xss = require('xss-clean');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -9,9 +10,28 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 // Middleware to parse URL-encoded bodies
 app.use(express.urlencoded({ extended: true }));
+// Middleware to sanitize user input against Cross-Site Scripting (XSS)
+app.use(xss());
 
 // Serve static files from the 'public' directory
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Initialize SQLite database
+const db = new sqlite3.Database(path.join(__dirname, 'messages.db'), (err) => {
+    if (err) {
+        console.error('Error opening database', err.message);
+    } else {
+        db.run(`CREATE TABLE IF NOT EXISTS messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT,
+            email TEXT,
+            message TEXT,
+            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+        )`, (createErr) => {
+            if (createErr) console.error('Error creating table', createErr.message);
+        });
+    }
+});
 
 // API endpoint to handle contact form submissions
 app.post('/api/contact', (req, res) => {
@@ -21,37 +41,16 @@ app.post('/api/contact', (req, res) => {
         return res.status(400).json({ error: 'All fields are required.' });
     }
 
-    const newMessage = {
-        name,
-        email,
-        message,
-        timestamp: new Date().toISOString()
-    };
+    console.log('New sanitized message received:', { name, email, message });
 
-    console.log('New message received:', newMessage);
-
-    const messagesFilePath = path.join(__dirname, 'messages.json');
-
-    // Read existing messages, append the new one, and write back
-    fs.readFile(messagesFilePath, 'utf8', (err, data) => {
-        let messages = [];
-        if (!err && data) {
-            try {
-                messages = JSON.parse(data);
-            } catch (e) {
-                console.error('Error parsing messages.json', e);
-            }
+    // Use parameterized queries to prevent SQL injection
+    const sql = `INSERT INTO messages (name, email, message) VALUES (?, ?, ?)`;
+    db.run(sql, [name, email, message], function(err) {
+        if (err) {
+            console.error('Error saving message:', err.message);
+            return res.status(500).json({ error: 'Failed to save message.' });
         }
-
-        messages.push(newMessage);
-
-        fs.writeFile(messagesFilePath, JSON.stringify(messages, null, 2), (writeErr) => {
-            if (writeErr) {
-                console.error('Error saving message:', writeErr);
-                return res.status(500).json({ error: 'Failed to save message.' });
-            }
-            res.status(200).json({ success: true, message: 'Message sent successfully!' });
-        });
+        res.status(200).json({ success: true, message: 'Message sent successfully!' });
     });
 });
 
